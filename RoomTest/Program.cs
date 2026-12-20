@@ -11,9 +11,15 @@ namespace RoomTest
     {
         static void Main(string[] args)
         {
-            string[] lines = File.ReadAllLines("isGhoulHereEqualsFalse.txt");
+            foreach (string line in File.ReadAllLines("isGhoulHereEqualsFalse.txt"))
+            {
+                Console.WriteLine(line);
+            }
 
-            foreach (string line in lines){
+            Console.WriteLine();
+
+            foreach (string line in File.ReadAllLines("isGhoulHereEqualsTrue.txt"))
+            {
                 Console.WriteLine(line);
             }
         }
