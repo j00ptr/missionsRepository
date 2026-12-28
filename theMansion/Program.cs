@@ -116,7 +116,6 @@ namespace MansionGame
             playerAndGhoulAreOneRoomApart = mansion[player.Location].adjacentRooms.Contains(ghoul.Location);
             roomIsRuined = mansion[player.Location].ruined == true;
 
-            DefaultCharacterStats();
             GameStart();
         }
 
@@ -224,6 +223,18 @@ namespace MansionGame
         {
             player.hp = 2;
             player.strength = 1;
+            player.slowedDown = false;
+            player.inventory = null;
+            player.alreadyVisitedRooms = null;
+            player.hidden = false;
+            player.Location = RoomType.EntrenceHall;
+            player.PreviousLocation = RoomType.Outside;
+
+            ghoul.slowedDown = false;
+            ghoul.hidden = false;
+            ghoul.Location = RoomType.EntrenceHall;
+            ghoul.PreviousLocation = RoomType.Outside;
+
         }
         static void Ruins() //This method determines which rooms will have a "fragile status". After the storm escalation, unless otherwise is specified, rooms with a positive fragile status become ruined, which impacts player speed and the printout of the room. 
         {
@@ -276,6 +287,7 @@ namespace MansionGame
             bool retry = true;
             while (retry)
             {
+                DefaultCharacterStats();
                 Ruins(); //Determines which rooms will be fragile or potentially ruined
                 Prologue();
 
